@@ -44,17 +44,19 @@ export default function Tablero({ trmValor, trmFecha, trmEsRespaldo }: TableroPr
 
       <section
         aria-label="Tablero de comisiones por plataforma"
-        className="fondo-tablero overflow-hidden rounded-lg border border-tablero-borde"
+        className="fondo-tablero overflow-hidden rounded-lg border border-tablero-borde shadow-[inset_0_1px_0_rgba(244,239,227,0.07),inset_0_-1px_0_rgba(0,0,0,0.4)]"
       >
-        <header className="flex flex-col gap-1 border-b border-tablero-borde px-4 py-3 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-4">
-          <span className="text-xs font-semibold tracking-widest text-tablero-texto-tenue uppercase">
-            TRM de hoy
+        <header className="flex items-center justify-between gap-3 border-b border-tablero-borde px-4 py-3">
+          <span className="text-xs font-semibold tracking-wide text-tablero-texto-tenue uppercase sm:text-sm sm:tracking-widest">
+            Pesos que te llegan
           </span>
-          <span className="font-digitos cifras-tabulares order-first text-xl text-tablero-ambar-fuerte sm:order-none sm:text-lg">
-            $ {formatTRM(trmValor)}
-          </span>
-          <span className="text-xs text-tablero-texto-tenue">
-            {trmEsRespaldo ? `TRM de respaldo del ${trmFecha}` : `vigente desde el ${trmFecha}`}
+          <span className="flex flex-col items-end">
+            <span className="font-digitos cifras-tabulares text-lg text-tablero-ambar-fuerte sm:text-xl">
+              $ {formatTRM(trmValor)}
+            </span>
+            <span className="text-[10px] text-tablero-texto-tenue sm:text-xs">
+              {trmEsRespaldo ? `TRM de respaldo del ${trmFecha}` : `TRM del ${trmFecha}`}
+            </span>
           </span>
         </header>
 
@@ -64,6 +66,7 @@ export default function Tablero({ trmValor, trmFecha, trmEsRespaldo }: TableroPr
               <FilaPlataforma
                 key={resultado.id}
                 resultado={resultado}
+                nombreMejor={mejor.nombre}
                 abierta={filaAbiertaId === resultado.id}
                 onAlternar={() =>
                   setFilaAbiertaId((actual) => (actual === resultado.id ? null : resultado.id))

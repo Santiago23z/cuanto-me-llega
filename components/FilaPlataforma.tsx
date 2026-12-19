@@ -1,10 +1,12 @@
 "use client";
 
-import { formatCOP, formatPerdidaCOP, formatRangoCOP } from "@/lib/money";
+import { formatCOP } from "@/lib/money";
 import type { ResultadoOrdenado } from "@/lib/payout";
 
 interface FilaPlataformaProps {
   resultado: ResultadoOrdenado;
+  /** Nombre de la plataforma con más pesos, para la línea "pierdes X frente a...". */
+  nombreMejor: string;
   abierta: boolean;
   onAlternar: () => void;
 }
@@ -16,11 +18,19 @@ const ETIQUETAS_ESTADO: Record<ResultadoOrdenado["estado"], string> = {
 };
 
 /** Una fila del tablero: el nombre de la plataforma y cuánto le llega al usuario con ella. */
-export default function FilaPlataforma({ resultado, abierta, onAlternar }: FilaPlataformaProps) {
+export default function FilaPlataforma({
+  resultado,
+  nombreMejor,
+  abierta,
+  onAlternar,
+}: FilaPlataformaProps) {
   const idPanel = `desglose-${resultado.id}`;
-  const monto = resultado.esRango
-    ? formatRangoCOP(resultado.montoCOPMin, resultado.montoCOPMax)
+  const montoPrincipal = resultado.esRango
+    ? `≈ ${formatCOP(resultado.montoCOP)}`
     : formatCOP(resultado.montoCOP);
+  const textoTenueEnFila = resultado.esLaMejor
+    ? "text-tablero-texto-en-ambar"
+    : "text-tablero-texto-tenue";
 
   return (
     <div className="border-b border-tablero-borde last:border-b-0">
@@ -31,38 +41,49 @@ export default function FilaPlataforma({ resultado, abierta, onAlternar }: FilaP
         onClick={onAlternar}
         className={
           resultado.esLaMejor
-            ? "flex min-h-[56px] w-full items-center justify-between gap-3 bg-tablero-ambar px-4 py-3 text-left text-tablero-fondo"
-            : "flex min-h-[56px] w-full items-center justify-between gap-3 bg-tablero-fondo-fila px-4 py-3 text-left text-tablero-texto transition-colors hover:bg-tablero-borde/50"
+            ? "flex w-full flex-col gap-2 bg-tablero-ambar px-4 py-3 text-left text-tablero-fondo sm:min-h-[56px] sm:flex-row sm:items-center sm:justify-between sm:gap-3"
+            : "flex w-full flex-col gap-2 bg-tablero-fondo-fila px-4 py-3 text-left text-tablero-texto transition-colors hover:bg-tablero-borde/50 sm:min-h-[56px] sm:flex-row sm:items-center sm:justify-between sm:gap-3"
         }
       >
         <span className="flex min-w-0 flex-col gap-0.5">
-          <span className="flex items-center gap-2 truncate text-sm font-semibold tracking-wide uppercase sm:text-base">
-            {resultado.esLaMejor && (
-              <span aria-hidden="true">
-                ◀
-              </span>
-            )}
+          <span className="flex items-center gap-2 text-sm font-semibold tracking-wide uppercase sm:text-base">
+            {resultado.esLaMejor && <span aria-hidden="true">◀</span>}
             {resultado.nombre}
           </span>
-          <span
-            className={`text-xs ${resultado.esLaMejor ? "text-tablero-texto-en-ambar" : "text-tablero-texto-tenue"}`}
-          >
-            {resultado.esLaMejor ? (
-              "la mejor opción"
-            ) : (
-              <>
-                pierdes{" "}
-                <span className="font-digitos cifras-tabulares text-tablero-rojo">
-                  {formatPerdidaCOP(resultado.perdidaFrenteAMejor)}
-                </span>
-              </>
-            )}
-            {" · "}
-            {ETIQUETAS_ESTADO[resultado.estado]}
+          <span className={`text-xs ${textoTenueEnFila}`}>
+            {resultado.esLaMejor ? "la mejor opción" : ETIQUETAS_ESTADO[resultado.estado]}
           </span>
         </span>
-        <span className="font-digitos cifras-tabulares shrink-0 text-right text-lg font-medium sm:text-2xl">
-          {monto}
+
+        <span className="flex shrink-0 flex-col items-end gap-0.5 text-right">
+          <span
+            className={`font-digitos cifras-tabulares text-xl font-medium sm:text-2xl lg:text-3xl ${
+              resultado.esLaMejor ? "" : "text-tablero-ambar"
+            }`}
+          >
+            {montoPrincipal}
+          </span>
+          {resultado.esRango && (
+            <span className={`text-xs ${textoTenueEnFila}`}>
+              entre{" "}
+              <span className="font-digitos cifras-tabulares">
+                {formatCOP(resultado.montoCOPMin)}
+              </span>{" "}
+              y{" "}
+              <span className="font-digitos cifras-tabulares">
+                {formatCOP(resultado.montoCOPMax)}
+              </span>
+            </span>
+          )}
+          {!resultado.esLaMejor && (
+            <span className="text-xs text-tablero-texto-tenue">
+              pierdes{" "}
+              <span className="font-digitos cifras-tabulares text-tablero-rojo">
+                {formatCOP(resultado.perdidaFrenteAMejor)}
+              </span>{" "}
+              frente a {nombreMejor}
+            </span>
+          )}
         </span>
       </button>
       <div
