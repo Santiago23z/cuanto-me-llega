@@ -1,26 +1,65 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Tablero de casa de cambio: fondo casi negro cálido, dígitos ámbar
+     tipo LED, letras blanco hueso. Rojo solo como acento puntual. */
+  --tablero-fondo: #16120e;
+  --tablero-fondo-fila: #1c1812;
+  --tablero-borde: #332c22;
+  --tablero-texto: #f4efe3;
+  --tablero-texto-tenue: #b8ae9a;
+  --tablero-ambar: #f2b43c;
+  --tablero-ambar-fuerte: #ffd35c;
+  --tablero-rojo: #e2684a;
+  --tablero-verde: #6f9f5a;
+  --tablero-texto-en-ambar: #3a2f1f;
+  --fondo-pagina: #0e0b08;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-tablero-fondo: var(--tablero-fondo);
+  --color-tablero-fondo-fila: var(--tablero-fondo-fila);
+  --color-tablero-borde: var(--tablero-borde);
+  --color-tablero-texto: var(--tablero-texto);
+  --color-tablero-texto-tenue: var(--tablero-texto-tenue);
+  --color-tablero-ambar: var(--tablero-ambar);
+  --color-tablero-ambar-fuerte: var(--tablero-ambar-fuerte);
+  --color-tablero-rojo: var(--tablero-rojo);
+  --color-tablero-verde: var(--tablero-verde);
+  --color-tablero-texto-en-ambar: var(--tablero-texto-en-ambar);
+  --font-display: var(--font-instrument-sans);
+  --font-digitos: var(--font-dm-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--fondo-pagina);
+  color: var(--tablero-texto);
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+/* Textura sutil de metal/tablero: un degradado muy leve, nada de ruido ni glow. */
+.fondo-tablero {
+  background-image: linear-gradient(180deg, #1a150f 0%, #15110c 100%);
+}
+
+.cifras-tabulares {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .transicion-desglose {
+    transition: grid-template-rows 180ms ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

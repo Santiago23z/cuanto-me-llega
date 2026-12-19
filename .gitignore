@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# herramientas locales de diseño (Impeccable / Claude Code)
+.claude/
+.impeccable/
+.taste-skill/
