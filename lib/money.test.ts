@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   parseMontoUSD,
   formatMontoUSD,
+  formatPorcentaje,
   formatUSDConDecimales,
   formatCOP,
   formatRangoCOP,
@@ -68,4 +69,12 @@ test("formatPerdidaCOP always shows a minus sign, no $ prefix", () => {
 test("formatTRM formats with two decimals", () => {
   assert.equal(formatTRM(3459.43), "3.459,43");
   assert.equal(formatTRM(3459), "3.459,00");
+});
+
+test("formatPorcentaje shows a clean percentage without float noise", () => {
+  assert.equal(formatPorcentaje(0.035), "3,5");
+  assert.equal(formatPorcentaje(0.054), "5,4");
+  assert.equal(formatPorcentaje(0.02302), "2,302");
+  assert.equal(formatPorcentaje(0.01), "1");
+  assert.equal(formatPorcentaje(0.012), "1,2");
 });

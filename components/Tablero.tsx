@@ -51,7 +51,7 @@ export default function Tablero({ trmValor, trmFecha, trmEsRespaldo }: TableroPr
             Pesos que te llegan
           </span>
           <span className="flex flex-col items-end">
-            <span className="font-digitos cifras-tabulares text-lg text-tablero-ambar-fuerte sm:text-xl">
+            <span className="font-digitos cifras-tabulares whitespace-nowrap text-lg text-tablero-ambar-fuerte sm:text-xl">
               $ {formatTRM(trmValor)}
             </span>
             <span className="text-[10px] text-tablero-texto-tenue sm:text-xs">

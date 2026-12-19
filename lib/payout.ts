@@ -5,7 +5,7 @@
  */
 
 import { PLATAFORMAS, type ConfigPlataforma } from "./fees.ts";
-import { formatCOP, formatUSDConDecimales } from "./money.ts";
+import { formatCOP, formatPorcentaje, formatUSDConDecimales } from "./money.ts";
 
 export interface PasoDesglose {
   paso: "recepcion" | "conversion" | "retiro";
@@ -62,7 +62,7 @@ type ConfigConversionInterna = ConfigPlataforma["conversion"];
 function detalleRecepcion(config: ConfigRecepcionInterna, feeMin: number, feeMax: number): string {
   if (config.tipo === "gratis") return "Gratis, sin comisión reportada.";
   if (config.tipo === "porcentaje") {
-    const partes: string[] = [`${(config.porcentaje * 100).toString().replace(".", ",")}%`];
+    const partes: string[] = [`${formatPorcentaje(config.porcentaje)}%`];
     if (config.fijoUSD) partes.push(`+ ${formatUSDConDecimales(config.fijoUSD)} USD`);
     if (config.minimoUSD) partes.push(`(mínimo ${formatUSDConDecimales(config.minimoUSD)} USD)`);
     return `${partes.join(" ")} → -${formatUSDConDecimales(feeMin)} USD`;
@@ -70,13 +70,13 @@ function detalleRecepcion(config: ConfigRecepcionInterna, feeMin: number, feeMax
   return `Entre ${formatUSDConDecimales(feeMin)} y ${formatUSDConDecimales(feeMax)} USD, según el banco.`;
 }
 
-function detalleConversion(config: ConfigConversionInterna): string {
+function detalleConversion(config: ConfigConversionInterna, estado: ConfigPlataforma["estado"]): string {
   if (config.tipo === "sinCosto") return "Tasa real del día, sin margen (aprox.).";
   if (config.tipo === "porcentaje") {
-    return `${(config.porcentaje * 100).toString().replace(".", ",")}% sobre el monto convertido (aprox.).`;
+    return `${formatPorcentaje(config.porcentaje)}% sobre el monto convertido${estado === "verificado" ? "" : " (aprox.)"}.`;
   }
-  const min = (config.minPorcentaje * 100).toString().replace(".", ",");
-  const max = (config.maxPorcentaje * 100).toString().replace(".", ",");
+  const min = formatPorcentaje(config.minPorcentaje);
+  const max = formatPorcentaje(config.maxPorcentaje);
   return `Entre ${min}% y ${max}%, según el banco o corredor que uses.`;
 }
 
@@ -117,7 +117,7 @@ export function calcularPlataforma(
     {
       paso: "conversion",
       etiqueta: "Conversión a pesos",
-      detalle: detalleConversion(config.conversion),
+      detalle: detalleConversion(config.conversion, config.estado),
     },
     {
       paso: "retiro",

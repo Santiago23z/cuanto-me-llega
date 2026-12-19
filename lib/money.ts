@@ -117,3 +117,8 @@ export function formatTRM(valor: number): string {
   const [entero, decimal] = redondeado.toFixed(2).split(".");
   return `${conPuntosDeMiles(entero)},${decimal}`;
 }
+
+/** Formats a fraction as a percentage without float noise, e.g. 0.035 -> "3,5". */
+export function formatPorcentaje(fraccion: number): string {
+  return Number((fraccion * 100).toFixed(4)).toString().replace(".", ",");
+}
