@@ -102,7 +102,7 @@ export default function FilaPlataforma({
           ))}
         </ul>
         <p className="mt-3 text-xs">
-          Fuente: {resultado.fuente}. Verificado el {resultado.fechaVerificacion}.
+          Fuente: {resultado.fuente}. Consultado el {resultado.fechaVerificacion}.
         </p>
         {resultado.nota && <p className="mt-1 text-xs italic">{resultado.nota}</p>}
       </div>

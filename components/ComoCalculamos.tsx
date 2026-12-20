@@ -23,7 +23,7 @@ export default function ComoCalculamos() {
           {PLATAFORMAS.map((plataforma) => (
             <li key={plataforma.id}>
               <span className="text-tablero-texto">{plataforma.nombre}:</span> {plataforma.fuente}.
-              Verificado el {plataforma.fechaVerificacion}.
+              Consultado el {plataforma.fechaVerificacion}.
             </li>
           ))}
         </ul>
